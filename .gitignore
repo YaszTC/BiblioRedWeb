@@ -1,0 +1,11 @@
+# Compilados de Maven
+target/
+
+# Configuracion de los IDE
+.idea/
+*.iml
+nbproject/private/
+.vscode/
+.settings/
+.classpath
+.project
