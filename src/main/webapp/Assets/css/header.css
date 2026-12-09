@@ -1,0 +1,13 @@
+header.header {
+    background: #01fcd8;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 56px;
+}
+
+header.header img {
+    height: 36px;
+    width: auto;
+}

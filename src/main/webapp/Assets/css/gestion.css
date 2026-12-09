@@ -1,0 +1,165 @@
+/* =========================================================
+   gestion.css — Piezas nuevas de los módulos
+   (paneles de pestañas, modales, formularios, alertas y estados).
+   Usa la misma paleta de dashboard.css y no modifica sus clases.
+   ========================================================= */
+
+/* ---------- Paneles de cada pestaña ---------- */
+
+.panel { display: none; }
+.panel.activo { display: block; animation: g-aparecer .25s ease; }
+
+.vista-subtitulo { font-size: 13px; color: #888; margin: -1rem 0 1.5rem; }
+.barra-izquierda { display: flex; gap: 10px; align-items: center; flex: 1; }
+.filtro {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    background: white;
+    font-size: 13px;
+    font-family: Poppins, sans-serif;
+    color: #142850;
+    outline: none;
+}
+.texto-ayuda { font-size: 13px; color: #888; margin-bottom: 1rem; }
+
+/* ---------- Tablas ---------- */
+
+.fila-vacia td { text-align: center; color: #888 !important; padding: 28px !important; }
+.texto-suave { color: #888; font-size: 11px; }
+.texto-rojo { color: #a32d22 !important; font-weight: 600; }
+.sin-corte { white-space: nowrap; }
+
+/* Estados que complementan .badge.ok y .badge.bajo */
+.badge { white-space: nowrap; }
+.badge.peligro { background: #fbe7e5; color: #a32d22; }
+.badge.info { background: #e6ebf4; color: #142850; }
+.badge.neutro { background: #eeeeee; color: #555; }
+
+/* ---------- Botones de acción (mismo estilo que .btn-detalle) ---------- */
+
+.acciones { display: flex; gap: 6px; }
+.btn-accion {
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 12px;
+    color: #142850;
+    cursor: pointer;
+    font-family: Poppins, sans-serif;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-accion:hover { background: #f0f0f0; }
+.btn-accion.peligro:hover { color: #a32d22; border-color: #a32d22; background: white; }
+.btn-accion.exito:hover { color: #0f6e56; border-color: #0f6e56; background: white; }
+.btn-detalle { white-space: nowrap; }
+.btn-ingresar:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-secundario {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    background: white;
+    color: #142850;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: Poppins, sans-serif;
+    cursor: pointer;
+}
+.btn-secundario:hover { background: #f0f0f0; }
+
+/* ---------- Modales ---------- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 30, 58, .55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+}
+.modal.abierto { display: flex; animation: g-aparecer .2s ease; }
+.modal-caja {
+    background: white;
+    border-radius: 14px;
+    padding: 26px 28px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-top: 4px solid #142850;
+}
+.modal-pequeno { max-width: 400px; }
+.modal-grande { max-width: 760px; }
+.modal-titulo { font-size: 18px; font-weight: 600; color: #142850; margin-bottom: 4px; }
+.modal-sub { font-size: 13px; color: #888; margin-bottom: 12px; }
+.confirmar-texto { font-size: 14px; color: #555; margin: 8px 0 20px; line-height: 1.6; }
+.modal-botones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* ---------- Formularios ---------- */
+
+.formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.formulario .completo { grid-column: 1 / -1; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.campo input, .campo select {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    background: white;
+    font-size: 13px;
+    font-family: Poppins, sans-serif;
+    color: #142850;
+    outline: none;
+    transition: border-color 0.15s;
+}
+.campo input:focus, .campo select:focus { border-color: #142850; }
+.ayuda { font-size: 12px; color: #888; }
+
+/* Datos dentro de un modal de detalle */
+.detalle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 20px; }
+.detalle-grid div { background: #f4f6f9; border-radius: 8px; padding: 10px 14px; }
+.detalle-grid span { display: block; font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+.detalle-grid strong { font-size: 13px; font-weight: 500; color: #142850; }
+
+/* ---------- Alertas ---------- */
+
+.alertas { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+.alertas .alerta {
+    min-width: 260px;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: white;
+    border-left: 4px solid #01fcd8;
+    box-shadow: 0 6px 20px rgba(20, 40, 80, .15);
+    font-size: 13px;
+    color: #142850;
+    animation: g-entrar .3s ease;
+    transition: opacity .4s, transform .4s;
+}
+.alertas .alerta.error { border-left-color: #a32d22; }
+.alertas .alerta.saliendo { opacity: 0; transform: translateX(20px); }
+
+@keyframes g-aparecer {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes g-entrar {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+    .formulario, .detalle-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,286 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    background-color: #0d1e3a;
+    background-image: url("../img/Logo.png");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 700px auto;
+}
+
+body {
+    position: relative;
+}
+
+/* ── HEADER ── */
+.login-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+}
+
+.login-header img {
+    height: 52px;
+}
+
+/* ── CONTENEDOR PRINCIPAL ── */
+.login-contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    height: 100%;
+    padding: 0 60px;
+}
+
+/* ── LADO IZQUIERDO ── */
+.login-izquierda {
+    flex: 1;
+    max-width: 380px;
+    color: white;
+}
+
+.login-izquierda h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    color: white;
+}
+
+.login-izquierda p {
+    font-size: 15px;
+    color: #7a9abf;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.login-puntos {
+    display: flex;
+    gap: 8px;
+}
+
+.punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7a9abf;
+    transition: all 0.3s;
+}
+
+.punto.activo {
+    width: 24px;
+    border-radius: 4px;
+    background: #01fcd8;
+}
+
+/* ── CARD ── */
+.login-card {
+    background: #1a3a6b;
+    border-radius: 20px;
+    padding: 44px 48px;
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #ffffff10;
+}
+
+.login-card-icono {
+    margin-bottom: 24px;
+}
+
+.login-card-icono img {
+    height: 44px;
+}
+
+.login-card h2 {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.login-subtitulo {
+    color: #7a9abf;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+/* ── CAMPOS ── */
+.login-campo {
+    margin-bottom: 18px;
+}
+
+.login-campo label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a0b4cc;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.campo-icono {
+    display: flex;
+    align-items: center;
+    background: #ffffff0f;
+    border: 1px solid #ffffff20;
+    border-radius: 10px;
+    padding: 0 14px;
+    transition: border 0.2s;
+    overflow: hidden;
+    gap: 10px;
+    height: 48px;
+}
+
+.campo-icono:focus-within {
+    border-color: #01fcd8;
+}
+
+.campo-img {
+    width: 16px;
+    opacity: 0.4;
+    filter: invert(1);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.campo-icono input {
+    background: transparent !important;
+    color: white !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.campo-icono {
+    background: #ffffff12;
+    border: 1px solid #ffffff25;
+}
+
+.campo-icono:focus-within {
+    border-color: #01fcd8;
+    background: #ffffff18;
+}
+
+.campo-icono input::placeholder {
+    color: #7a9abf;
+}
+
+.campo-password {
+    position: relative;
+}
+
+.btn-ojo {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 100%;
+}
+
+.btn-ojo img {
+    width: 16px;
+    opacity: 0.4;
+    filter: invert(1);
+}
+
+/* ── ALERTA ── */
+.alerta {
+    background: #c0392b22;
+    border: 1px solid #c0392b55;
+    color: #ff6b6b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+/* ── BOTÓN ── */
+.btn-acceder {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #01fcd8;
+    color: #0d1e3a;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: Poppins, sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+}
+
+.btn-acceder:hover {
+    background: #00e0bf;
+    transform: translateY(-1px);
+}
+
+.btn-acceder:active {
+    transform: translateY(0);
+}
+
+/* ── FOOTER TEXT ── */
+.login-footer-text {
+    text-align: center;
+    color: #7a9abf;
+    font-size: 11px;
+    margin-top: 24px;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+}
+.login-autores {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #ffffff15;
+    text-align: center;
+}
+
+.login-autores p {
+    color: #7a9abf;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.autores-titulo {
+    font-size: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #01fcd8 !important;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.autores-ficha {
+    margin-top: 6px;
+    font-weight: 600 !important;
+    color: #a0b4cc !important;
+}
+
+.autores-instructora {
+    margin-top: 4px;
+    font-style: italic;
+}

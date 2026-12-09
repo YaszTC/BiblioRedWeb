@@ -1,0 +1,45 @@
+/* ===== COMPONENTES ===== */
+@import url("header.css");
+@import url("menu.css");
+@import url("footer.css");
+@import url("dashboard.css");
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+/* ===== LAYOUT ===== */
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: #f4f6f9;
+}
+
+.layout {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    overflow: hidden;
+}
+
+.layout-app {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    background-image: url("../img/Logo.png");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 440px auto;
+    background-color: #f4f6f9;
+    background-size: 700px auto;
+}

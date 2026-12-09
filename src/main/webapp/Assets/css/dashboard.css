@@ -1,0 +1,132 @@
+.vista-titulo {
+    font-size: 20px;
+    font-weight: 600;
+    color: #142850;
+    margin-bottom: 1.5rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.btn-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #ddd;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #142850;
+    font-family: Poppins, sans-serif;
+    transition: all 0.15s;
+}
+
+.btn-tab img { width: 16px; filter: invert(0); opacity: 0.6; }
+.btn-tab.activo { background: #142850; border-color: #142850; color: white; }
+.btn-tab.activo img { filter: invert(1); opacity: 1; }
+
+.barra-acciones {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    align-items: center;
+}
+
+.buscar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    background: white;
+    flex: 1;
+}
+
+.buscar img { width: 15px; opacity: 0.4; }
+
+.buscar input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: Poppins, sans-serif;
+    width: 100%;
+    color: #142850;
+}
+
+.btn-ingresar {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #142850;
+    background: #142850;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: Poppins, sans-serif;
+    cursor: pointer;
+}
+
+.tabla-contenedor {
+    background: white;
+    border: 0.5px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tabla-contenedor table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabla-contenedor th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-contenedor td {
+    padding: 12px 14px;
+    border-bottom: 0.5px solid #f0f0f0;
+    color: #142850;
+}
+
+.tabla-contenedor tr:last-child td { border-bottom: none; }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.badge.ok { background: #e1f5ee; color: #0f6e56; }
+.badge.bajo { background: #faeeda; color: #854f0b; }
+.btn-detalle {
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 12px;
+    color: #142850;
+    cursor: pointer;
+    font-family: Poppins, sans-serif;
+    transition: background 0.15s;
+}
+
+.btn-detalle:hover {
+    background: #f0f0f0;
+}

@@ -1,0 +1,90 @@
+<%-- Encabezado comun (equivale a Views/Templates/header.php de la version PHP).
+     Se incluye con la directiva include. Antes de incluirlo, cada vista define
+     "tituloPagina", "seccion" (modulo activo del menu) y, si la necesita, "cssVista". --%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BiblioRed — <c:out value="${tituloPagina}"/></title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="${ctx}/Assets/css/main.css" />
+    <link rel="stylesheet" href="${ctx}/Assets/css/gestion.css" />
+    <c:if test="${not empty cssVista}">
+        <link rel="stylesheet" href="${ctx}/Assets/css/${cssVista}" />
+    </c:if>
+    <style>
+        /* Ajuste: los campos de los formularios de dos columnas no se salen del modal */
+        .formulario { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .campo input, .campo select { width: 100%; min-width: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ -->
+        <nav class="menu">
+
+            <div class="logo" onclick="location.href='${ctx}/inicio'" style="cursor: pointer;">
+                <img src="${ctx}/Assets/img/LogoTexto.png" alt="Logo">
+            </div>
+
+            <%-- Sucursal de trabajo: se cambia con un formulario POST --%>
+            <div class="sucursal">
+                <p>Sucursal</p>
+                <form class="sucursal-fila" method="post" action="${ctx}/sucursal-actual">
+                    <input type="hidden" name="volver" value="${fn:escapeXml(rutaActual)}">
+                    <img src="${ctx}/Assets/iconos/geo-fill.png" alt="" class="sucursal-icono">
+                    <select class="sucursal-select" name="idSucursal" onchange="this.form.submit()" aria-label="Sucursal de trabajo">
+                        <c:if test="${sucursalActual == 0}"><option value="">Sin sucursal</option></c:if>
+                        <c:forEach var="s" items="${sucursalesMenu}">
+                            <option value="${s.idSucursal}" ${s.idSucursal == sucursalActual ? 'selected' : ''}><c:out value="${s.nombre}"/></option>
+                        </c:forEach>
+                    </select>
+                </form>
+            </div>
+
+            <p class="titulo-modulos">Módulos</p>
+
+            <ul>
+                <li data-modulo="Consultas" class="${seccion == 'consultas' ? 'activo' : ''}" onclick="location.href='${ctx}/consultas'">
+                    <img src="${ctx}/Assets/iconos/search.png"> Consultas
+                </li>
+                <li data-modulo="Clientes" class="${seccion == 'clientes' ? 'activo' : ''}" onclick="location.href='${ctx}/clientes'">
+                    <img src="${ctx}/Assets/iconos/person-lines-fill.png"> Clientes
+                </li>
+                <li data-modulo="Inventario" class="${seccion == 'inventario' ? 'activo' : ''}" onclick="location.href='${ctx}/inventario'">
+                    <img src="${ctx}/Assets/iconos/archive.png"> Inventario
+                </li>
+                <li data-modulo="Sucursales" class="${seccion == 'sucursales' ? 'activo' : ''}" onclick="location.href='${ctx}/sucursales'">
+                    <img src="${ctx}/Assets/iconos/shop.png"> Sucursales
+                </li>
+                <li data-modulo="Proveedores" class="${seccion == 'proveedores' ? 'activo' : ''}" onclick="location.href='${ctx}/proveedores'">
+                    <img src="${ctx}/Assets/iconos/bag-check.png"> Proveedores
+                </li>
+            </ul>
+
+            <div class="perfil">
+                <div class="perfil-info">
+                    <div class="perfil-avatar">
+                        <img src="${ctx}/Assets/iconos/person-lines-fill.png" alt="Avatar">
+                    </div>
+                    <div class="perfil-texto">
+                        <p class="perfil-nombre"><c:out value="${sessionScope.usuario.nombre}"/></p>
+                        <p class="perfil-rol"><c:out value="${sessionScope.usuario.rol}"/></p>
+                    </div>
+                </div>
+                <%-- Cerrar sesion va por POST --%>
+                <form method="post" action="${ctx}/salir">
+                    <button type="submit" class="perfil-cerrar">CERRAR SESIÓN</button>
+                </form>
+            </div>
+
+        </nav>
+
+        <!-- VISTAS -->
+        <main id="app" class="layout-app">
